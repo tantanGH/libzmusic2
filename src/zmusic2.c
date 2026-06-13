@@ -209,7 +209,7 @@ int32_t zmusic_get_version() {
 
   uint8_t version = _iocs_b_bpeek((uint8_t*)(eye_catch_addr + 6)) >> 4;
 
-  return version;
+  return (memcmp(eye_catch,"ZmuSiC",6) == 0) ? version : 0;
 }
 
 //
