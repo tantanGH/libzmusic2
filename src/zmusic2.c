@@ -213,8 +213,25 @@ int32_t zmusic_get_version() {
 }
 
 //
-//  zmusic keep check
+//  check zmusic existence
 //
 int32_t zmusic_isavailable() {
   return (zmusic_get_version() >= 2) ? 1 : 0;
+}
+
+//
+//  check midi interface existence
+//
+int32_t zmusic_midi_interface_isavailable() {
+
+  int32_t interface_id = 0;
+
+  uint8_t buf;
+  if (_dos_bus_err((uint8_t*)(0xEAFA01), &buf, 1) == 0) {
+    interface_id = 1;
+  } else if (_dos_bus_err((uint8_t*)(0xEAFA11), &buf, 1) == 0) {
+    interface_id = 2;
+  }
+
+  return interface_id;
 }

@@ -13,5 +13,6 @@ int32_t zmusic_se_play(int32_t track, void* addr);
 int32_t zmusic_fade_out(int32_t speed);
 int32_t zmusic_isavailable();
 int32_t zmusic_get_version();
+int32_t zmusic_midi_interface_isavailable();
 
 #endif
